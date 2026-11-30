@@ -1,0 +1,16 @@
+{
+  "name": "gestor-financeiro-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.0",
+    "express": "^5.2.1",
+    "mongoose": "^8.24.0",
+    "morgan": "^1.10.0"
+  }
+}

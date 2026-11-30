@@ -1,0 +1,96 @@
+<main>
+  <header>
+    <h1>Gestor financeiro pessoal</h1>
+    <div class="saldo">
+      <span>Saldo geral</span>
+      <strong>{{ listaCarregada ? (saldo | currency:'BRL') : '—' }}</strong>
+    </div>
+  </header>
+
+  @if (erro) { <p class="erro" role="alert">{{ erro }}</p> }
+
+  <section>
+    <h2>{{ formulario._id ? 'Editar movimentação' : 'Nova movimentação' }}</h2>
+    <form (ngSubmit)="salvar()" ngNativeValidate>
+      <fieldset [disabled]="ocupado">
+        <div class="descricao">
+          <label for="descricao">Descrição</label>
+          <input #descricao id="descricao" name="descricao" [(ngModel)]="formulario.descricao" placeholder="Ex. Almoço" required>
+        </div>
+        <div>
+          <label for="tipo">Tipo</label>
+          <select id="tipo" name="tipo" [(ngModel)]="formulario.tipo">
+            <option>Receita</option>
+            <option>Despesa</option>
+          </select>
+        </div>
+        <div>
+          <label for="categoria">Categoria</label>
+          <select id="categoria" name="categoria" [(ngModel)]="formulario.categoria" required>
+            <option value="" disabled>Selecione</option>
+            @for (categoria of categorias; track categoria) { <option>{{ categoria }}</option> }
+          </select>
+        </div>
+        <div>
+          <label for="data">Data</label>
+          <input id="data" name="data" type="date" [(ngModel)]="formulario.data" required>
+        </div>
+        <div>
+          <label for="valor">Valor (R$)</label>
+          <input id="valor" name="valor" type="number" min="0.01" step="0.01" [(ngModel)]="formulario.valor" required>
+        </div>
+      </fieldset>
+      <button class="principal" type="submit" [disabled]="ocupado">
+        {{ formulario._id ? 'Salvar alterações' : 'Cadastrar' }}
+      </button>
+      @if (formulario._id) {
+        <button type="button" (click)="limpar()" [disabled]="ocupado">Cancelar</button>
+      }
+    </form>
+  </section>
+
+  <section>
+    <div class="topo-lista">
+      <h2>Movimentações</h2>
+      <div>
+        <label for="filtro">Filtrar por categoria</label>
+        <select id="filtro" [(ngModel)]="filtro">
+          <option value="">Todas</option>
+          @for (categoria of categorias; track categoria) { <option>{{ categoria }}</option> }
+        </select>
+      </div>
+      <button type="button" (click)="carregar()" [disabled]="ocupado">Atualizar</button>
+    </div>
+
+    @if (listaCarregada && listaFiltrada.length) {
+      <div class="rolagem">
+        <table>
+          <thead>
+            <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Valor</th><th>Ações</th></tr>
+          </thead>
+          <tbody>
+            @for (item of listaFiltrada; track item._id) {
+              <tr>
+                <td>{{ item.data | date:'dd/MM/yyyy' }}</td>
+                <td>{{ item.descricao }}</td>
+                <td><span class="categoria" [attr.data-categoria]="item.categoria">{{ item.categoria }}</span></td>
+                <td>{{ item.tipo }}</td>
+                <td class="valor" [class.despesa]="item.tipo === 'Despesa'">
+                  {{ (item.tipo === 'Despesa' ? -item.valor : item.valor) | currency:'BRL' }}
+                </td>
+                <td class="acoes">
+                  <button type="button" (click)="editar(item); descricao.focus()" [disabled]="ocupado">Editar</button>
+                  <button type="button" (click)="excluir(item)" [disabled]="ocupado">Excluir</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else if (listaCarregada) {
+      <p>{{ filtro ? 'Nenhuma movimentação nesta categoria.' : 'Nenhuma movimentação cadastrada.' }}</p>
+    } @else if (ocupado) {
+      <p>Carregando movimentações…</p>
+    }
+  </section>
+</main>

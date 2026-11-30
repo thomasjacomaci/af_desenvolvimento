@@ -1,0 +1,39 @@
+main { max-width: 1040px; margin: 36px auto; padding: 0 18px; }
+header, .topo-lista { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+header { justify-content: space-between; margin-bottom: 20px; }
+h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+h2 { margin: 0 0 16px; font-size: 1.25rem; }
+.saldo { background: #165443; color: white; border-radius: 8px; padding: 12px 20px; min-width: 170px; }
+.saldo span, .saldo strong { display: block; }
+.saldo strong { margin-top: 3px; font-size: 1.45rem; }
+section { padding: 22px; margin-bottom: 16px; background: white; border: 1px solid #d9e1dc; border-radius: 8px; }
+fieldset { border: 0; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 12px; }
+fieldset > div { min-width: 0; }
+label { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 600; }
+input, select, button { padding: 8px 10px; border-radius: 5px; border: 1px solid #aab7b0; background: white; color: inherit; }
+input, select { width: 100%; min-width: 0; font-weight: 400; }
+button:hover { background: #edf3f0; }
+.principal { background: #165443; color: white; border-color: #165443; }
+.principal:hover { background: #103f33; }
+.topo-lista { align-items: end; margin-bottom: 14px; }
+.topo-lista h2 { align-self: center; margin: 0 auto 0 0; }
+.rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .94rem; }
+th, td { padding: 10px 8px; border-bottom: 1px solid #dce3df; }
+th { color: #52615b; }
+.acoes, .valor { white-space: nowrap; }
+.acoes button { margin-right: 4px; padding: 5px 8px; }
+.valor { color: #176045; font-variant-numeric: tabular-nums; }
+.despesa, .erro { color: #983727; }
+.categoria { display: inline-block; border-radius: 4px; padding: 3px 8px; background: #e5e8ea; }
+[data-categoria="Salário"] { background: #ccebd9; }
+[data-categoria="Alimentação"] { background: #ffe3b4; }
+[data-categoria="Transporte"] { background: #d5e8fb; }
+[data-categoria="Moradia"] { background: #f7dbe2; }
+[data-categoria="Lazer"] { background: #e9ddfa; }
+@media (max-width: 760px) {
+  fieldset { grid-template-columns: 1fr 1fr; }
+  .descricao { grid-column: 1 / -1; }
+  section { padding: 16px; }
+  .topo-lista h2 { width: 100%; }
+}
